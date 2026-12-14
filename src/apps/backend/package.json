@@ -23,7 +23,7 @@
 		"@aws-sdk/client-s3": "3.1139.0",
 		"@aws-sdk/credential-providers": "3.1139.0",
 		"@guardian/pan-domain-node": "3.0.0",
-		"@guardian/permissions-client": "0.0.0-canary-20261214105606",
+		"@guardian/permissions-client": "0.0.5",
 		"config": "workspace:*",
 		"cors": "2.8.6",
 		"database": "workspace:*",
