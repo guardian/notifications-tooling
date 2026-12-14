@@ -22,19 +22,19 @@
 	"dependencies": {
 		"@aws-sdk/client-s3": "3.1139.0",
 		"@aws-sdk/credential-providers": "3.1139.0",
-		"config": "workspace:*",
-		"database": "workspace:*",
 		"@guardian/pan-domain-node": "3.0.0",
-		"@guardian/permissions-client": "0.0.4",
+		"@guardian/permissions-client": "0.0.5",
+		"config": "workspace:*",
+		"cors": "2.8.6",
+		"database": "workspace:*",
+		"express": "5.2.1",
+		"express-zod-safe": "3.2.1",
 		"http-logger": "workspace:*",
 		"models": "workspace:*",
 		"services": "workspace:*",
-		"utils": "workspace:*",
-		"cors": "2.8.6",
-		"express": "5.2.1",
-		"express-zod-safe": "3.2.1",
 		"swagger-ui-dist": "5.33.0",
 		"swagger-ui-express": "5.0.1",
+		"utils": "workspace:*",
 		"zod": "4.6.7"
 	}
 }
