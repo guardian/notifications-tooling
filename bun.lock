@@ -33,7 +33,7 @@
         "@aws-sdk/client-s3": "3.1139.0",
         "@aws-sdk/credential-providers": "3.1139.0",
         "@guardian/pan-domain-node": "3.0.0",
-        "@guardian/permissions-client": "0.0.4",
+        "@guardian/permissions-client": "0.0.0-canary-20261214105606",
         "config": "workspace:*",
         "cors": "2.8.6",
         "database": "workspace:*",
@@ -358,7 +358,7 @@
 
     "@guardian/pan-domain-node": ["@guardian/pan-domain-node@3.0.0", "", { "dependencies": { "@aws-sdk/client-s3": "^3.1061.0", "@aws-sdk/credential-providers": "^3.1061.0", "cookie": "^0.4.1", "ini": "6.0.0" } }, "sha512-TG3K7u4x5+SNjHK1mHh+/4hHXz6bgn+5J+jjed9h/QuFsSlZYhgskS3kqKKDZ3dBqmv99BfHMZFjFYCKlHo5ZA=="],
 
-    "@guardian/permissions-client": ["@guardian/permissions-client@0.0.4", "", { "peerDependencies": { "@aws-sdk/client-s3": "^3.1090.0", "@aws-sdk/credential-providers": "^3.1090.0" } }, "sha512-h2RPhVnTniW/inWKJ+NegZPybEUveWePjGtGaVelnVnF+ikYJBIu+X6cl6Zz0PiTjNaSW3/26cy0D7qM+HTHzA=="],
+    "@guardian/permissions-client": ["@guardian/permissions-client@0.0.0-canary-20261214105606", "", { "peerDependencies": { "@aws-sdk/client-s3": "^3.1090.0", "@aws-sdk/credential-providers": "^3.1090.0" } }, "sha512-lIrM5n2u4GvARbPxQ4KIv/tqGs5dI53j2kMTTCR4C3qkCNEc1SmuWuvVOxNSZB3SAdOL1jL3u7u4CXaYaNmGGA=="],
 
     "@guardian/prettier": ["@guardian/prettier@11.0.0", "", { "peerDependencies": { "prettier": "^3.7.4", "tslib": "^2.8.1" } }, "sha512-zq3icTMZtkbt7dWSMotYDMSpoXsrf105/EoKC1cNecrFqqY45+R3TBRwGudyA+31eAhR7L6GAyB1qD3074lHYQ=="],
 
