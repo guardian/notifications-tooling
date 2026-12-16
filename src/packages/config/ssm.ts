@@ -1,3 +1,7 @@
+import {
+	GetSecretValueCommand,
+	SecretsManagerClient,
+} from '@aws-sdk/client-secrets-manager';
 import { GetParameterCommand, SSMClient } from '@aws-sdk/client-ssm';
 import { fromIni } from '@aws-sdk/credential-providers';
 import { configurationStage, env, localAwsConfig } from './env';
@@ -66,6 +70,37 @@ const getLocalSSMParameter = async (key: string): Promise<string> => {
 	return value;
 };
 
+let localSecretsClient: SecretsManagerClient | undefined;
+
+const getLocalSecretsClient = (): SecretsManagerClient => {
+	localSecretsClient ??= new SecretsManagerClient({
+		region: localAwsConfig.region,
+		credentials: fromIni({ profile: localAwsConfig.profile }),
+	});
+	return localSecretsClient;
+};
+
+const getLocalSecretString = async (key: string): Promise<string> => {
+	const response = await getLocalSecretsClient().send(
+		new GetSecretValueCommand({ SecretId: parameterName(key) }),
+	);
+
+	if (!response.SecretString) {
+		throw new Error(`Secrets Manager secret "${key}" has no SecretString.`);
+	}
+
+	return response.SecretString;
+};
+
+const getLocalManagedSecretValue = async (key: string): Promise<string> => {
+	const override = process.env[key];
+	if (override) {
+		return override;
+	}
+
+	return getLocalSecretString(key);
+};
+
 const getLocalManagedConfigValue = async (key: string): Promise<string> => {
 	const override = process.env[key];
 	if (override) {
@@ -108,7 +143,7 @@ const fetchSSMParameterFromExtension = async (
 		`http://localhost:${extensionPort}/systemsmanager/parameters/get`,
 	);
 	url.port = extensionPort;
-	url.searchParams.set('name', `${namespace}${toKebabCase(key)}`);
+	url.searchParams.set('name', parameterName(key));
 	url.searchParams.set('withDecryption', 'true');
 
 	return fetchExtensionResponse(key, url) as Promise<GetParameterResponse>;
@@ -119,7 +154,7 @@ const fetchSecretValueFromExtension = async (
 ): Promise<GetSecretValueResponse> => {
 	const url = new URL(`http://localhost:${extensionPort}/secretsmanager/get`);
 	url.port = extensionPort;
-	url.searchParams.set('secretId', `${namespace}${toKebabCase(key)}`);
+	url.searchParams.set('secretId', parameterName(key));
 
 	return fetchExtensionResponse(key, url) as Promise<GetSecretValueResponse>;
 };
@@ -161,7 +196,7 @@ export const getSecretValue = async <T>(
 	parse: (value: unknown) => T,
 ): Promise<T> => {
 	if (env.STAGE === 'DEV') {
-		return parse(parseSecretString(await getLocalManagedConfigValue(key)));
+		return parse(parseSecretString(await getLocalManagedSecretValue(key)));
 	}
 
 	const body = await fetchSecretValueFromExtension(key);

@@ -7,6 +7,8 @@ import {
 	mock,
 	spyOn,
 } from 'bun:test';
+import type { GetSecretValueCommand } from '@aws-sdk/client-secrets-manager';
+import { SecretsManagerClient } from '@aws-sdk/client-secrets-manager';
 import { GetParameterCommand, SSMClient } from '@aws-sdk/client-ssm';
 
 const baseEnv = { STACK: 'notifications', APP: 'dispatch' };
@@ -198,5 +200,22 @@ describe('getSecretValue in DEV', () => {
 		);
 
 		expect(value).toEqual({ host: 'db.example', port: 5432 });
+	});
+
+	it('reads secrets from Secrets Manager when no override is set', async () => {
+		delete process.env.APP_DB;
+		const send = spyOn(
+			SecretsManagerClient.prototype,
+			'send',
+		).mockResolvedValue({
+			SecretString: '{"apiKey":"abc"}',
+		} as never);
+
+		const value = await getSecretValue('APP_DB', (raw) => raw, 'DEV');
+
+		expect(value).toEqual({ apiKey: 'abc' });
+		expect((send.mock.calls[0]?.[0] as GetSecretValueCommand).input).toEqual({
+			SecretId: '/CODE/notifications/dispatch/app-db',
+		});
 	});
 });
