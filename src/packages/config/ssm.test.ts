@@ -46,6 +46,8 @@ afterEach(() => {
 	mock.restore();
 	delete process.env.AWS_SESSION_TOKEN;
 	delete process.env.MY_PARAM;
+	delete process.env.DB;
+	delete process.env.API_KEY;
 });
 
 describe('getSSMParameter in production', () => {
@@ -143,6 +145,16 @@ describe('getSecretValue in production', () => {
 		);
 		expect(calledUrl.searchParams.get('withDecryption')).toBeNull();
 	});
+
+	it('returns a plain text SecretString as a string', async () => {
+		spyOn(globalThis, 'fetch').mockResolvedValue(
+			Response.json({ SecretString: 'plain-key' }),
+		);
+
+		const secret = await getSecretValue('api-key', (value) => value, 'CODE');
+
+		expect(secret).toBe('plain-key');
+	});
 });
 
 describe('getSSMParameter in DEV', () => {
@@ -217,5 +229,24 @@ describe('getSecretValue in DEV', () => {
 		expect((send.mock.calls[0]?.[0] as GetSecretValueCommand).input).toEqual({
 			SecretId: '/CODE/notifications/dispatch/app-db',
 		});
+	});
+
+	it('returns a plain text process.env override as a string', async () => {
+		process.env.API_KEY = 'plain-key';
+
+		const value = await getSecretValue('API_KEY', (raw) => raw, 'DEV');
+
+		expect(value).toBe('plain-key');
+	});
+
+	it('returns a plain text Secrets Manager secret as a string', async () => {
+		delete process.env.API_KEY;
+		spyOn(SecretsManagerClient.prototype, 'send').mockResolvedValue({
+			SecretString: 'plain-key',
+		} as never);
+
+		const value = await getSecretValue('API_KEY', (raw) => raw, 'DEV');
+
+		expect(value).toBe('plain-key');
 	});
 });
