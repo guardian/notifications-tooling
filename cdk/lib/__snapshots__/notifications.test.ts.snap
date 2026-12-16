@@ -515,6 +515,22 @@ exports[`The Notifications stack matches the snapshot 1`] = `
               },
             },
             {
+              "Action": "secretsmanager:GetSecretValue",
+              "Effect": "Allow",
+              "Resource": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:aws:secretsmanager:eu-west-1:",
+                    {
+                      "Ref": "AWS::AccountId",
+                    },
+                    ":secret:/CODE/notifications/dispatch/email-rendering-api-key-*",
+                  ],
+                ],
+              },
+            },
+            {
               "Action": "s3:GetObject",
               "Effect": "Allow",
               "Resource": [
@@ -704,6 +720,34 @@ exports[`The Notifications stack matches the snapshot 1`] = `
           },
         },
         "Name": "/TEST/notifications/dispatch/app-db",
+        "Tags": [
+          {
+            "Key": "gu:cdk:version",
+            "Value": "65.0.0",
+          },
+          {
+            "Key": "gu:repo",
+            "Value": "guardian/notifications-tooling",
+          },
+          {
+            "Key": "Stack",
+            "Value": "notifications",
+          },
+          {
+            "Key": "Stage",
+            "Value": "TEST",
+          },
+        ],
+      },
+      "Type": "AWS::SecretsManager::Secret",
+      "UpdateReplacePolicy": "Retain",
+    },
+    "EmailRenderingApiKeySecret8DFB03D0": {
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "Description": "API key sent in the x-gu-api-key header on requests to email-rendering.",
+        "GenerateSecretString": {},
+        "Name": "/TEST/notifications/dispatch/email-rendering-api-key",
         "Tags": [
           {
             "Key": "gu:cdk:version",
@@ -963,6 +1007,16 @@ exports[`The Notifications stack matches the snapshot 1`] = `
               "Effect": "Allow",
               "Resource": {
                 "Ref": "DispatchRuntimeDatabaseSecretCA5EA1F0",
+              },
+            },
+            {
+              "Action": [
+                "secretsmanager:GetSecretValue",
+                "secretsmanager:DescribeSecret",
+              ],
+              "Effect": "Allow",
+              "Resource": {
+                "Ref": "EmailRenderingApiKeySecret8DFB03D0",
               },
             },
           ],

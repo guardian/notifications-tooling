@@ -72,6 +72,68 @@ describe('The Notifications stack', () => {
 		expect(JSON.stringify(template.toJSON())).not.toContain('dispatch/db*');
 	});
 
+	it('creates a retained email-rendering API key secret the Lambda can read', () => {
+		const stack = new DispatchStack(
+			new App(),
+			'Dispatch',
+			{ stack: 'notifications', stage: 'CODE', env: { region: 'eu-west-1' } },
+			'dispatch',
+		);
+		const template = Template.fromStack(stack);
+		const [secretLogicalId] = Object.keys(
+			template.findResources('AWS::SecretsManager::Secret', {
+				DeletionPolicy: 'Retain',
+				Properties: {
+					Name: '/CODE/notifications/dispatch/email-rendering-api-key',
+				},
+			}),
+		);
+
+		expect(secretLogicalId).toBeDefined();
+		template.hasResourceProperties('AWS::IAM::Policy', {
+			PolicyDocument: {
+				Statement: Match.arrayWith([
+					Match.objectLike({
+						Action: [
+							'secretsmanager:GetSecretValue',
+							'secretsmanager:DescribeSecret',
+						],
+						Resource: { Ref: secretLogicalId },
+					}),
+				]),
+			},
+		});
+	});
+
+	it('lets local dev read the CODE email-rendering API key', () => {
+		const stack = new DispatchStack(
+			new App(),
+			'Dispatch',
+			{ stack: 'notifications', stage: 'CODE', env: { region: 'eu-west-1' } },
+			'dispatch',
+		);
+		const template = Template.fromStack(stack);
+
+		template.hasResourceProperties('AWS::IAM::ManagedPolicy', {
+			PolicyDocument: {
+				Statement: Match.arrayWith([
+					Match.objectLike({
+						Action: 'secretsmanager:GetSecretValue',
+						Resource: Match.objectLike({
+							'Fn::Join': Match.arrayWith([
+								Match.arrayWith([
+									Match.stringLikeRegexp(
+										'secret:/CODE/notifications/dispatch/email-rendering-api-key-\\*$',
+									),
+								]),
+							]),
+						}),
+					}),
+				]),
+			},
+		});
+	});
+
 	it('matches the snapshot', () => {
 		const app = new App();
 		const stack = new DispatchStack(
