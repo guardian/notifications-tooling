@@ -14,13 +14,13 @@ import {
 	installPermissionsStoreMock,
 } from '../../utils/test-utils/permissions';
 import type { TestServer } from '../../utils/test-utils/server';
-import { createContentRouter } from '.';
 
 // Stub Panda verification and the permissions store before the app (and its
 // real clients) are imported.
 installPandaAuthMock();
 installPermissionsStoreMock();
 const { startTestServer } = await import('../../utils/test-utils/server');
+const { createContentRouter } = await import('.');
 
 /**
  * Drives the real Express app over HTTP so the full

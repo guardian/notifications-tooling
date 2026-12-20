@@ -10,9 +10,9 @@
 		"url": "https://github.com/guardian/notifications-tooling.git"
 	},
 	"prettier": "@guardian/prettier",
-	"packageManager": "bun@1.4.4",
+	"packageManager": "bun@1.5.0",
 	"engines": {
-		"bun": "1.4.4",
+		"bun": "1.5.0",
 		"node": ">=24 <25"
 	},
 	"workspaces": [
@@ -25,11 +25,11 @@
 		"prepare": "lefthook install",
 		"test": "bun test",
 		"test:db": "bun run --filter '*' test:db",
-		"lint": "bun --bun eslint .",
-		"lint:fix": "bun --bun eslint . --fix",
+		"lint": "bun lint",
+		"lint:fix": "bun lint --fix",
 		"check:pinned-deps": "bun run scripts/check-pinned-deps.ts",
-		"format": "prettier --write .",
-		"format:check": "prettier --check .",
+		"format": "bun fmt",
+		"format:check": "bun fmt --check",
 		"typecheck": "bun run --filter '*' typecheck",
 		"db:start": "docker compose --env-file src/packages/database/.env -f docker/docker-compose.local.yml up -d --wait",
 		"db:stop": "docker compose --env-file src/packages/database/.env -f docker/docker-compose.local.yml down",
@@ -40,12 +40,11 @@
 		"@guardian/eslint-config": "16.0.0",
 		"@guardian/prettier": "11.0.0",
 		"@guardian/tsconfig": "2.0.0",
-		"@types/bun": "1.4.2",
+		"@types/bun": "1.5.0",
 		"@types/node": "26.6.2",
 		"eslint": "9.39.5",
 		"lefthook": "2.1.14",
 		"prettier": "3.9.9",
-		"tslib": "2.8.1",
 		"typescript": "6.0.3"
 	}
 }

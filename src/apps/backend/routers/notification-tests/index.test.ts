@@ -21,12 +21,12 @@ import {
 	installPermissionsStoreMock,
 } from '../../utils/test-utils/permissions';
 import type { TestServer } from '../../utils/test-utils/server';
-import { createNotificationTestsRouter } from '.';
 
 installPandaAuthMock();
 installPermissionsStoreMock();
 installDatabaseMock();
 const { startTestServer } = await import('../../utils/test-utils/server');
+const { createNotificationTestsRouter } = await import('.');
 
 let server: TestServer;
 let baseUrl: string;

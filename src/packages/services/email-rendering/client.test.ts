@@ -6,7 +6,7 @@ afterEach(() => {
 });
 
 describe('renderEmail', () => {
-	it('renders an article using the selected newsletter id', () => {
+	it('renders an article using the selected newsletter id', async () => {
 		const timeoutSignal = new AbortController().signal;
 		const timeout = spyOn(AbortSignal, 'timeout').mockReturnValue(
 			timeoutSignal,
@@ -15,7 +15,7 @@ describe('renderEmail', () => {
 			Response.json({ body: '<html>Rendered</html>' }),
 		);
 
-		expect(
+		await expect(
 			renderEmail({
 				endpoint: 'https://email-rendering.example.com',
 				articleUrl:
@@ -81,12 +81,12 @@ describe('renderEmail', () => {
 		);
 	});
 
-	it('throws a safe error when rendering fails', () => {
+	it('throws a safe error when rendering fails', async () => {
 		spyOn(globalThis, 'fetch').mockResolvedValue(
 			new Response('sensitive response', { status: 500 }),
 		);
 
-		expect(
+		await expect(
 			renderEmail({
 				endpoint: 'https://email-rendering.example.com',
 				articleUrl: 'https://www.theguardian.com/world/example-story',

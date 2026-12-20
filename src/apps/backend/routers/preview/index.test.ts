@@ -11,12 +11,14 @@ import {
 	installPermissionsStoreMock,
 } from '../../utils/test-utils/permissions';
 import type { TestServer } from '../../utils/test-utils/server';
-import { buildEmailPreviewRenderRequest, createPreviewRouter } from '.';
 
 installPandaAuthMock();
 installPermissionsStoreMock();
 
 const { startTestServer } = await import('../../utils/test-utils/server');
+const { buildEmailPreviewRenderRequest, createPreviewRouter } =
+	await import('.');
+
 const fetchEmail = mock(() => Promise.resolve('<html>Preview</html>'));
 
 let server: TestServer;

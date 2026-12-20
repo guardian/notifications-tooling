@@ -21,7 +21,8 @@ export default [
 		// `import/order` derives its `builtin` group from `module.builtinModules`,
 		// which lists `bun:*` under Bun but not under Node. The ESLint language
 		// server in Zed/VS Code runs on Node, so without this these modules would
-		// be grouped differently in the IDE than on the command line.
+		// be grouped differently in the IDE than on the command line. `bun lint`
+		// needs it too, or its `import/order` treats them as packages.
 		settings: {
 			'import-x/core-modules': [
 				'bun',

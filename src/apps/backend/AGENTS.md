@@ -18,7 +18,7 @@ until you have also:
    shapes, response shapes, validation rules, routes, or the config the schemas
    read from (e.g. `@config` allow-lists), verify the OpenAPI document still
    reflects reality. If it drifted, fix it. See "OpenAPI docs" below.
-4. **Type-checked.** Run `tsc --noEmit` (`bun run typecheck`) and resolve any
+4. **Type-checked.** Run `bun run typecheck` (Bun's built-in `bun check`) and resolve any
    errors your change introduced.
 
 Never report a task as finished without doing the above. If any of these reveal
@@ -98,6 +98,18 @@ Run from `src/apps/backend`:
 - `bun test` — run the test suite.
 - `bun run typecheck` — type-check without emitting.
 - `bun run dev` — run the server locally with hot reload.
+
+## Mocking modules in tests
+
+Module mocks don't carry over from one test file to the next, and
+`mock.module()` isn't hoisted above `import`s. Install the mocks first
+(`installPandaAuthMock()`, `installPermissionsStoreMock()`,
+`installDatabaseMock()`), then load the code under test with `await import(...)`.
+A static `import` of a router loads the real `pan-domain-authentication`, which
+starts fetching Panda's keys from S3, and its failure fails whichever test is
+running at the time.
+
+`expect(promise).resolves` and `.rejects` return a promise: `await` them.
 
 ## Database-backed tests (`*.dbtest.ts`)
 
