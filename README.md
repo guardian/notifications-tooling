@@ -167,7 +167,7 @@ bun run format:check
 bun run typecheck
 ```
 
-`bun run lint` uses Bun's built-in `bun lint` with the rules in `eslint.config.js`.
+`bun run lint` uses Bun's built-in `bun lint` with the rules in `eslint.config.js`, and `bun run typecheck` runs Bun's built-in `bun check` in every workspace.
 
 Run commands for one workspace package/app when needed:
 

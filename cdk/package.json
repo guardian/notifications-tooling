@@ -7,7 +7,7 @@
 		"test-update": "bun test --update-snapshots",
 		"synth": "cdk synth --path-metadata false --version-reporting false",
 		"diff": "cdk diff --path-metadata false --version-reporting false",
-		"typecheck": "tsc --noEmit"
+		"typecheck": "bun check"
 	},
 	"devDependencies": {
 		"@guardian/cdk": "65.0.0",

@@ -4,7 +4,7 @@
 	"type": "module",
 	"private": true,
 	"scripts": {
-		"typecheck": "tsc --noEmit",
+		"typecheck": "bun check",
 		"test:db": "bun exec 'bun test ./**/*.dbtest.ts'",
 		"db:migration:create": "bun run scripts/env/development/create-db-migration.ts",
 		"db:migration:apply": "bun x drizzle-kit migrate --config=drizzle.config.ts",

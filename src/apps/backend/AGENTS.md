@@ -18,7 +18,7 @@ until you have also:
    shapes, response shapes, validation rules, routes, or the config the schemas
    read from (e.g. `@config` allow-lists), verify the OpenAPI document still
    reflects reality. If it drifted, fix it. See "OpenAPI docs" below.
-4. **Type-checked.** Run `tsc --noEmit` (`bun run typecheck`) and resolve any
+4. **Type-checked.** Run `bun run typecheck` (Bun's built-in `bun check`) and resolve any
    errors your change introduced.
 
 Never report a task as finished without doing the above. If any of these reveal
