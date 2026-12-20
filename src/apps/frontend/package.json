@@ -5,7 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"copy-assets": "mkdir -p dist && cp -R public/. dist/",
-		"dev": "rm -rf dist && bun run copy-assets && bun build --watch src/index.html --public-path=/ --outdir=dist --sourcemap --target=browser",
+		"dev": "rm -rf dist && bun run copy-assets && bun build --watch src/index.html --public-path=/ --outdir=dist --sourcemap --target=browser --development",
 		"build": "rm -rf dist && bun run copy-assets && bun build ./src/index.html --outdir=dist --sourcemap=none --target=browser --minify --public-path=/ --production",
 		"start": "NODE_ENV=production bun src/index.ts",
 		"typecheck": "tsc --noEmit",
