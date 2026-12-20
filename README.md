@@ -30,7 +30,7 @@ Email delivery currently integrates with [Braze](https://www.braze.com/docs/deve
   fnm use
   # or: nvm use
   ```
-- This project relies on [Bun](https://bun.com/). On Mac OS install its latest version using Homebrew:
+- This project relies on [Bun](https://bun.com/), at the version in `.bun-version` (1.5.0 or later, for `bun lint`). On Mac OS install its latest version using Homebrew:
   ```sh
   brew install bun
   ```
@@ -166,6 +166,8 @@ bun run format
 bun run format:check
 bun run typecheck
 ```
+
+`bun run lint` uses Bun's built-in `bun lint` with the rules in `eslint.config.js`.
 
 Run commands for one workspace package/app when needed:
 

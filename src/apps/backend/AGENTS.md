@@ -99,6 +99,18 @@ Run from `src/apps/backend`:
 - `bun run typecheck` — type-check without emitting.
 - `bun run dev` — run the server locally with hot reload.
 
+## Mocking modules in tests
+
+Module mocks don't carry over from one test file to the next, and
+`mock.module()` isn't hoisted above `import`s. Install the mocks first
+(`installPandaAuthMock()`, `installPermissionsStoreMock()`,
+`installDatabaseMock()`), then load the code under test with `await import(...)`.
+A static `import` of a router loads the real `pan-domain-authentication`, which
+starts fetching Panda's keys from S3, and its failure fails whichever test is
+running at the time.
+
+`expect(promise).resolves` and `.rejects` return a promise: `await` them.
+
 ## Database-backed tests (`*.dbtest.ts`)
 
 `bun test` does **not** run `*.dbtest.ts` files — they need a real Postgres.
