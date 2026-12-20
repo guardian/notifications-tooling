@@ -181,34 +181,34 @@ describe('sendAppNotification', () => {
 		uuid.mockRestore();
 	});
 
-	it('rejects an empty topic list before calling the service', () => {
+	it('rejects an empty topic list before calling the service', async () => {
 		const fetcher = spyOn(globalThis, 'fetch');
 
-		expect(sendAppNotification({ ...request, topics: [] })).rejects.toThrow(
-			'must target at least one topic',
-		);
+		await expect(
+			sendAppNotification({ ...request, topics: [] }),
+		).rejects.toThrow('must target at least one topic');
 		expect(fetcher).not.toHaveBeenCalled();
 	});
 
-	it('rejects more than the maximum number of topics', () => {
+	it('rejects more than the maximum number of topics', async () => {
 		const fetcher = spyOn(globalThis, 'fetch');
 		const topics = Array.from(
 			{ length: MAX_APP_NOTIFICATION_TOPICS + 1 },
 			(_, index) => ({ type: 'breaking', name: `edition-${index}` }),
 		);
 
-		expect(sendAppNotification({ ...request, topics })).rejects.toThrow(
+		await expect(sendAppNotification({ ...request, topics })).rejects.toThrow(
 			`at most ${MAX_APP_NOTIFICATION_TOPICS} topics`,
 		);
 		expect(fetcher).not.toHaveBeenCalled();
 	});
 
-	it('throws a safe error when the service rejects the push', () => {
+	it('throws a safe error when the service rejects the push', async () => {
 		spyOn(globalThis, 'fetch').mockResolvedValue(
 			new Response('Too many topics, maximum: 20', { status: 400 }),
 		);
 
-		expect(sendAppNotification(request)).rejects.toThrow(
+		await expect(sendAppNotification(request)).rejects.toThrow(
 			'App notification push failed with status 400.',
 		);
 	});

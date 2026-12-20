@@ -127,12 +127,12 @@ describe('fetchArticle', () => {
 		);
 	});
 
-	it('classifies a 404 as not_found', () => {
+	it('classifies a 404 as not_found', async () => {
 		spyOn(globalThis, 'fetch').mockResolvedValue(
 			new Response('not found', { status: 404 }),
 		);
 
-		expect(
+		await expect(
 			fetchArticle({
 				endpoint: 'https://content.guardianapis.com',
 				apiKey: 'test-key',
@@ -142,12 +142,12 @@ describe('fetchArticle', () => {
 		).rejects.toMatchObject({ name: 'CapiError', reason: 'not_found' });
 	});
 
-	it('classifies other error statuses as unavailable', () => {
+	it('classifies other error statuses as unavailable', async () => {
 		spyOn(globalThis, 'fetch').mockResolvedValue(
 			new Response('boom', { status: 500 }),
 		);
 
-		expect(
+		await expect(
 			fetchArticle({
 				endpoint: 'https://content.guardianapis.com',
 				apiKey: 'test-key',
@@ -157,12 +157,12 @@ describe('fetchArticle', () => {
 		).rejects.toMatchObject({ name: 'CapiError', reason: 'unavailable' });
 	});
 
-	it('classifies network/timeout failures as unavailable', () => {
+	it('classifies network/timeout failures as unavailable', async () => {
 		const timeoutError = new Error('request timed out');
 		timeoutError.name = 'TimeoutError';
 		spyOn(globalThis, 'fetch').mockRejectedValue(timeoutError);
 
-		expect(
+		await expect(
 			fetchArticle({
 				endpoint: 'https://content.guardianapis.com',
 				apiKey: 'test-key',
@@ -172,12 +172,12 @@ describe('fetchArticle', () => {
 		).rejects.toBeInstanceOf(CapiError);
 	});
 
-	it('classifies malformed responses as invalid_response', () => {
+	it('classifies malformed responses as invalid_response', async () => {
 		spyOn(globalThis, 'fetch').mockResolvedValue(
 			Response.json({ response: { status: 'ok', content: {} } }),
 		);
 
-		expect(
+		await expect(
 			fetchArticle({
 				endpoint: 'https://content.guardianapis.com',
 				apiKey: 'test-key',

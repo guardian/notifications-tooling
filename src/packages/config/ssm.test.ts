@@ -93,11 +93,11 @@ describe('getSSMParameter in production', () => {
 		);
 	});
 
-	it('throws when AWS_SESSION_TOKEN is not present', () => {
+	it('throws when AWS_SESSION_TOKEN is not present', async () => {
 		const fetcher = spyOn(globalThis, 'fetch');
 		delete process.env.AWS_SESSION_TOKEN;
 
-		expect(getSSMParameter('my-param')).rejects.toThrow(
+		await expect(getSSMParameter('my-param')).rejects.toThrow(
 			'AWS_SESSION_TOKEN is not set',
 		);
 

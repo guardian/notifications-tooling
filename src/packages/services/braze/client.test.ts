@@ -25,7 +25,7 @@ const brazeConfig = {
 };
 
 describe('sendBrazeCampaign', () => {
-	it('triggers a Braze campaign with rendered email content', () => {
+	it('triggers a Braze campaign with rendered email content', async () => {
 		const timeoutSignal = new AbortController().signal;
 		const timeout = spyOn(AbortSignal, 'timeout').mockReturnValue(
 			timeoutSignal,
@@ -37,7 +37,7 @@ describe('sendBrazeCampaign', () => {
 			),
 		);
 
-		expect(sendBrazeCampaign(brazeConfig, request)).resolves.toEqual({
+		await expect(sendBrazeCampaign(brazeConfig, request)).resolves.toEqual({
 			message: 'success',
 			dispatch_id: 'dispatch-123',
 			status: 201,
@@ -87,8 +87,8 @@ describe('sendBrazeCampaign', () => {
 		);
 	});
 
-	it('rejects trigger properties over the Braze size limit', () => {
-		expect(
+	it('rejects trigger properties over the Braze size limit', async () => {
+		await expect(
 			sendBrazeCampaign(brazeConfig, {
 				...request,
 				html: 'a'.repeat(MAX_BRAZE_TRIGGER_PROPERTIES_BYTES),
@@ -96,12 +96,12 @@ describe('sendBrazeCampaign', () => {
 		).rejects.toThrow('Braze trigger properties exceed the 50000-byte limit');
 	});
 
-	it('throws a safe error when Braze rejects the request', () => {
+	it('throws a safe error when Braze rejects the request', async () => {
 		spyOn(globalThis, 'fetch').mockResolvedValue(
 			new Response('sensitive provider response', { status: 401 }),
 		);
 
-		expect(sendBrazeCampaign(brazeConfig, request)).rejects.toThrow(
+		await expect(sendBrazeCampaign(brazeConfig, request)).rejects.toThrow(
 			'Braze campaign trigger failed with status 401.',
 		);
 	});
@@ -159,14 +159,14 @@ describe('sendBrazeCampaign', () => {
 });
 
 describe('registerBrazeTestEmailRecipients', () => {
-	it('creates stable test profiles', () => {
+	it('creates stable test profiles', async () => {
 		const timeoutSignal = new AbortController().signal;
 		spyOn(AbortSignal, 'timeout').mockReturnValue(timeoutSignal);
 		const fetcher = spyOn(globalThis, 'fetch').mockResolvedValue(
 			Response.json({ message: 'success' }),
 		);
 
-		expect(
+		await expect(
 			registerBrazeTestEmailRecipients(brazeConfig, {
 				timeoutMs: 10_000,
 				recipientEmails: [
@@ -209,12 +209,12 @@ describe('registerBrazeTestEmailRecipients', () => {
 		);
 	});
 
-	it('rejects a partial test-profile update', () => {
+	it('rejects a partial test-profile update', async () => {
 		const fetcher = spyOn(globalThis, 'fetch').mockResolvedValue(
 			Response.json({ message: 'success', errors: [{ type: 'invalid' }] }),
 		);
 
-		expect(
+		await expect(
 			registerBrazeTestEmailRecipients(brazeConfig, {
 				timeoutMs: 10_000,
 				recipientEmails: ['first.user@guardian.co.uk'],
@@ -223,12 +223,12 @@ describe('registerBrazeTestEmailRecipients', () => {
 		expect(fetcher).toHaveBeenCalledTimes(1);
 	});
 
-	it('throws a safe error when Braze rejects test-profile tracking', () => {
+	it('throws a safe error when Braze rejects test-profile tracking', async () => {
 		const fetcher = spyOn(globalThis, 'fetch').mockResolvedValue(
 			new Response('sensitive provider response', { status: 401 }),
 		);
 
-		expect(
+		await expect(
 			registerBrazeTestEmailRecipients(brazeConfig, {
 				timeoutMs: 10_000,
 				recipientEmails: ['first.user@guardian.co.uk'],
@@ -239,7 +239,7 @@ describe('registerBrazeTestEmailRecipients', () => {
 });
 
 describe('sendBrazeTestEmail', () => {
-	it('sends rendered content to stable test aliases', () => {
+	it('sends rendered content to stable test aliases', async () => {
 		const timeoutSignal = new AbortController().signal;
 		spyOn(AbortSignal, 'timeout').mockReturnValue(timeoutSignal);
 		const fetcher = spyOn(globalThis, 'fetch').mockResolvedValue(
@@ -249,7 +249,7 @@ describe('sendBrazeTestEmail', () => {
 			),
 		);
 
-		expect(
+		await expect(
 			sendBrazeTestEmail(brazeConfig, {
 				appId: 'email-app-id',
 				from: 'The Guardian <newsletters@theguardian.com>',
@@ -302,12 +302,12 @@ describe('sendBrazeTestEmail', () => {
 		);
 	});
 
-	it('throws a safe error when Braze rejects the test email', () => {
+	it('throws a safe error when Braze rejects the test email', async () => {
 		const fetcher = spyOn(globalThis, 'fetch').mockResolvedValue(
 			new Response('sensitive provider response', { status: 400 }),
 		);
 
-		expect(
+		await expect(
 			sendBrazeTestEmail(brazeConfig, {
 				appId: 'email-app-id',
 				from: 'The Guardian <newsletters@theguardian.com>',
@@ -342,12 +342,12 @@ describe('getBrazeCampaignDetails', () => {
 		last_sent: '2026-08-02T12:00:00Z',
 	};
 
-	it('returns campaign details and the Braze response status', () => {
+	it('returns campaign details and the Braze response status', async () => {
 		const fetcher = spyOn(globalThis, 'fetch').mockResolvedValue(
 			Response.json(campaignDetails, { status: 200 }),
 		);
 
-		expect(
+		await expect(
 			getBrazeCampaignDetails(brazeConfig, campaignRequest),
 		).resolves.toEqual({
 			data: campaignDetails,
@@ -359,12 +359,12 @@ describe('getBrazeCampaignDetails', () => {
 		);
 	});
 
-	it('returns the provider error when Braze responds with status 500', () => {
+	it('returns the provider error when Braze responds with status 500', async () => {
 		const fetcher = spyOn(globalThis, 'fetch').mockResolvedValue(
 			new Response('service unavailable', { status: 500 }),
 		);
 
-		expect(
+		await expect(
 			getBrazeCampaignDetails(brazeConfig, campaignRequest),
 		).resolves.toEqual({
 			data: undefined,
@@ -374,12 +374,12 @@ describe('getBrazeCampaignDetails', () => {
 		expect(fetcher).toHaveBeenCalledTimes(1);
 	});
 
-	it('returns a parsing error when Braze responds with the wrong format', () => {
+	it('returns a parsing error when Braze responds with the wrong format', async () => {
 		spyOn(globalThis, 'fetch').mockResolvedValue(
 			Response.json({ name: 'Incomplete campaign' }, { status: 200 }),
 		);
 
-		expect(
+		await expect(
 			getBrazeCampaignDetails(brazeConfig, campaignRequest),
 		).resolves.toEqual({
 			data: undefined,
@@ -389,13 +389,13 @@ describe('getBrazeCampaignDetails', () => {
 	});
 
 	describe('createBrazeClient', () => {
-		it('binds Braze config once for all methods', () => {
+		it('binds Braze config once for all methods', async () => {
 			spyOn(globalThis, 'fetch').mockResolvedValue(
 				Response.json({ message: 'success' }, { status: 201 }),
 			);
 			const client = createBrazeClient(brazeConfig);
 
-			expect(client.sendCampaign(request)).resolves.toEqual({
+			await expect(client.sendCampaign(request)).resolves.toEqual({
 				message: 'success',
 				status: 201,
 			});
