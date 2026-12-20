@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import { openApiDocument } from '.';
+import { installPandaAuthMock } from '../../../utils/test-utils/panda-auth';
+
+// The routers the document is built from import Panda verification, so stub it
+// before they're loaded.
+installPandaAuthMock();
+const { openApiDocument } = await import('.');
 
 describe('email preview OpenAPI contract', () => {
 	it('references request and response schemas derived from the API contract', () => {

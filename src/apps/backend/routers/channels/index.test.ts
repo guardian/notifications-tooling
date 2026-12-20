@@ -22,7 +22,6 @@ import {
 	installPermissionsStoreMock,
 } from '../../utils/test-utils/permissions';
 import type { TestServer } from '../../utils/test-utils/server';
-import { channelAudiences, channelConstraints } from './index';
 
 // Stub Panda verification and the permissions store before the app (and its
 // real clients) are imported.
@@ -30,6 +29,7 @@ installPandaAuthMock();
 installPermissionsStoreMock();
 installDatabaseMock();
 const { startTestServer } = await import('../../utils/test-utils/server');
+const { channelAudiences, channelConstraints } = await import('./index');
 
 /**
  * Drives the real Express app over HTTP so the whole `GET
