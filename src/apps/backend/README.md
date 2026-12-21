@@ -35,7 +35,6 @@ overridden with the `DISPATCH_USER_GUIDE_URL` and
 - `EMAIL_RENDERING_ENDPOINT` is the base URL of the email-rendering service.
 - `EMAIL_RENDERING_API_KEY` is the API key for requests to the email-rendering service.
 
-
 UK, US, and AU newsletter labels, email-rendering newsletter IDs, and Braze
 campaign IDs are configured in `src/packages/config/audiences.ts`. The public
 segment key, display label, and downstream IDs are independent values.
@@ -61,11 +60,10 @@ The [email-rendering api](https://github.com/guardian/email-rendering) is used t
 
 Requests to this api require an API key stored in secrets manager:
 
-| Stage | Secret                                                   |
-| ----- | -------------------------------------------------------- |
-| CODE  | `/CODE/notifications/dispatch/email-rendering-api-key`   |
-| PROD  | `/PROD/notifications/dispatch/email-rendering-api-key`   |
-
+| Stage | Secret                                                 |
+| ----- | ------------------------------------------------------ |
+| CODE  | `/CODE/notifications/dispatch/email-rendering-api-key` |
+| PROD  | `/PROD/notifications/dispatch/email-rendering-api-key` |
 
 The deployed Lambda can read its own stage's secret. For local development the
 key is read from the CODE secret or can be overridden with the
