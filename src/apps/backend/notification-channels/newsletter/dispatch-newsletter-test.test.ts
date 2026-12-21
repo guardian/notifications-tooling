@@ -39,6 +39,7 @@ describe('dispatchNewsletterTest', () => {
 
 		expect(renderEmail).toHaveBeenNthCalledWith(1, {
 			endpoint: 'https://email-rendering.example.com',
+			apiKey: 'test-email-rendering-key',
 			articleUrl: newsletterItem.link,
 			newsletterId: newsletterSegments.UK.emailRenderingNewsletterId,
 			headlineOverride: newsletterItem.title,
@@ -48,6 +49,7 @@ describe('dispatchNewsletterTest', () => {
 		});
 		expect(renderEmail).toHaveBeenNthCalledWith(2, {
 			endpoint: 'https://email-rendering.example.com',
+			apiKey: 'test-email-rendering-key',
 			articleUrl: newsletterItem.link,
 			newsletterId: newsletterSegments.US.emailRenderingNewsletterId,
 			headlineOverride: newsletterItem.title,

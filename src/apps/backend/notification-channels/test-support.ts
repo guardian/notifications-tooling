@@ -75,7 +75,11 @@ export const createDependencies = () => {
 		getCampaignDetails,
 	};
 	const loadBrazeClient = mock(() => Promise.resolve(brazeClient));
+	const getEmailRenderingApiKey = mock(() =>
+		Promise.resolve('test-email-rendering-key'),
+	);
 	const dependencies: DispatchNotificationDependencies = {
+		getEmailRenderingApiKey,
 		getSSMParameter,
 		loadBrazeClient,
 		renderEmail,

@@ -2,6 +2,7 @@ import type { NotificationChannel } from 'config';
 import { getSSMParameter } from 'config/ssm';
 import { renderEmail, sendAppNotification } from 'services';
 import { loadBrazeClient } from '../braze-client';
+import { getEmailRenderingApiKey } from '../email-rendering-api-key';
 import type {
 	NotificationSendRequest,
 	NotificationTestSendRequest,
@@ -12,6 +13,7 @@ import type {
 export const PROVIDER_REQUEST_TIMEOUT_MS = 10_000;
 
 export type DispatchNotificationDependencies = {
+	getEmailRenderingApiKey: typeof getEmailRenderingApiKey;
 	getSSMParameter: typeof getSSMParameter;
 	loadBrazeClient: typeof loadBrazeClient;
 	renderEmail: typeof renderEmail;
@@ -19,6 +21,7 @@ export type DispatchNotificationDependencies = {
 };
 
 export const defaultDependencies: DispatchNotificationDependencies = {
+	getEmailRenderingApiKey,
 	getSSMParameter,
 	loadBrazeClient,
 	renderEmail,

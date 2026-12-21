@@ -18,6 +18,7 @@ describe('renderEmail', () => {
 		expect(
 			renderEmail({
 				endpoint: 'https://email-rendering.example.com',
+				apiKey: 'test-api-key',
 				articleUrl:
 					'https://www.theguardian.com/world/2026/jul/22/example-story',
 				blockId: 'liveblog-block-id',
@@ -34,7 +35,11 @@ describe('renderEmail', () => {
 			),
 			{
 				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
+				headers: {
+					'Content-Type': 'application/json',
+					'x-gu-api-key': 'test-api-key',
+					'User-Agent': 'gu-dispatch',
+				},
 				body: JSON.stringify({
 					blockId: 'liveblog-block-id',
 					newsletterId: 'breaking-news-uk',
@@ -55,6 +60,7 @@ describe('renderEmail', () => {
 
 		await renderEmail({
 			endpoint: 'https://email-rendering.example.com',
+			apiKey: 'test-api-key',
 			articleUrl: 'https://www.theguardian.com/world/2026/jul/22/example-story',
 			newsletterId: 'breaking-news-uk',
 			headlineOverride: 'Breaking news headline',
@@ -69,7 +75,11 @@ describe('renderEmail', () => {
 			),
 			{
 				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
+				headers: {
+					'Content-Type': 'application/json',
+					'x-gu-api-key': 'test-api-key',
+					'User-Agent': 'gu-dispatch',
+				},
 				body: JSON.stringify({
 					newsletterId: 'breaking-news-uk',
 					headlineOverride: 'Breaking news headline',
@@ -89,6 +99,7 @@ describe('renderEmail', () => {
 		expect(
 			renderEmail({
 				endpoint: 'https://email-rendering.example.com',
+				apiKey: 'test-api-key',
 				articleUrl: 'https://www.theguardian.com/world/example-story',
 				newsletterId: 'breaking-news-uk',
 				headlineOverride: 'Breaking news headline',
@@ -106,6 +117,7 @@ describe('renderEmail', () => {
 		try {
 			await renderEmail({
 				endpoint: 'https://email-rendering.example.com',
+				apiKey: 'test-api-key',
 				articleUrl: 'https://www.theguardian.com/world/example-story',
 				newsletterId: 'breaking-news-uk',
 				headlineOverride: 'Breaking news headline',
@@ -127,6 +139,7 @@ describe('renderEmail', () => {
 		try {
 			await renderEmail({
 				endpoint: 'https://email-rendering.example.com',
+				apiKey: 'test-api-key',
 				articleUrl: 'https://www.theguardian.com/world/example-story',
 				newsletterId: 'breaking-news-uk',
 				headlineOverride: 'Breaking news headline',

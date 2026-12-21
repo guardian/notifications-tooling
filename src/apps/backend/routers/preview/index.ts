@@ -10,6 +10,7 @@ import type {
 import { emailPreviewRequestSchema, UserPermissions } from 'models';
 import { EmailRenderingError, renderEmail } from 'services';
 import { determineArticleId, determineBlockId } from 'utils';
+import { getEmailRenderingApiKey } from '../../email-rendering-api-key';
 import { buildErrorEnvelope } from '../../error-envelope';
 import { authMiddleware } from '../../middleware/auth-middleware';
 import { requirePermissions } from '../../middleware/permissions-middleware';
@@ -27,11 +28,13 @@ export const buildEmailPreviewRenderRequest = (
 	articleUrl: string,
 	segment: NewsletterSegment,
 	emailRenderingEndpoint: string,
+	emailRenderingApiKey: string,
 ) => {
 	const blockId = determineBlockId(articleUrl);
 
 	return {
 		endpoint: emailRenderingEndpoint,
+		apiKey: emailRenderingApiKey,
 		articleUrl,
 		...(blockId ? { blockId } : {}),
 		newsletterId: segment.emailRenderingNewsletterId,
@@ -44,12 +47,18 @@ export const buildEmailPreviewRenderRequest = (
 };
 
 const fetchEmailPreview: FetchEmailPreview = async (articleUrl, segment) => {
-	const emailRenderingEndpoint = await getSSMParameter(
-		'EMAIL_RENDERING_ENDPOINT',
-	);
+	const [emailRenderingEndpoint, emailRenderingApiKey] = await Promise.all([
+		getSSMParameter('EMAIL_RENDERING_ENDPOINT'),
+		getEmailRenderingApiKey(),
+	]);
 
 	return await renderEmail(
-		buildEmailPreviewRenderRequest(articleUrl, segment, emailRenderingEndpoint),
+		buildEmailPreviewRenderRequest(
+			articleUrl,
+			segment,
+			emailRenderingEndpoint,
+			emailRenderingApiKey,
+		),
 	);
 };
 
