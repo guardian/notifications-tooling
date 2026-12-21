@@ -109,6 +109,32 @@ describe('renderEmail', () => {
 		).rejects.toThrow('Email rendering failed with status 500.');
 	});
 
+	it('classifies an unauthorised response as an http error with its status', async () => {
+		spyOn(globalThis, 'fetch').mockResolvedValue(
+			new Response('invalid api key', { status: 403 }),
+		);
+
+		try {
+			await renderEmail({
+				endpoint: 'https://email-rendering.example.com',
+				apiKey: 'test-api-key',
+				articleUrl: 'https://www.theguardian.com/world/example-story',
+				newsletterId: 'breaking-news-uk',
+				headlineOverride: 'Breaking news headline',
+				previewText: 'A summary of the breaking news.',
+				timeoutMs: 10_000,
+			});
+			expect.unreachable();
+		} catch (error) {
+			expect(error).toMatchObject({
+				name: 'EmailRenderingError',
+				reason: 'http_error',
+				status: 403,
+				message: 'Email rendering failed with status 403.',
+			});
+		}
+	});
+
 	it('classifies rendering timeouts', async () => {
 		const timeoutError = new Error('request timed out');
 		timeoutError.name = 'TimeoutError';
