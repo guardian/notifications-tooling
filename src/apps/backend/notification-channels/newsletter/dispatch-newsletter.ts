@@ -1,4 +1,4 @@
-import { newsletterSegments, NotificationChannel } from 'config';
+import { newsletterSegments, NotificationChannel, userAgent } from 'config';
 import {
 	BrazeApiError,
 	type BrazeFailureReason,
@@ -103,6 +103,7 @@ export const dispatchNewsletter = async (
 			const html = await dependencies.renderEmail({
 				endpoint: environment.EMAIL_RENDERING_ENDPOINT,
 				apiKey: emailRenderingApiKey,
+				userAgent,
 				articleUrl: item.link,
 				...(blockId ? { blockId } : {}),
 				newsletterId: emailRenderingNewsletterId,

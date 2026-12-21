@@ -1,4 +1,4 @@
-import { newsletterSegments, NotificationChannel } from 'config';
+import { newsletterSegments, NotificationChannel, userAgent } from 'config';
 import { determineBlockId } from 'utils';
 import { z } from 'zod';
 import type { NotificationTestSendRequest } from '../../routers/notifications/schemas/notification-send-request';
@@ -105,6 +105,7 @@ export const dispatchNewsletterTest = async (
 		const html = await dependencies.renderEmail({
 			endpoint: environment.EMAIL_RENDERING_ENDPOINT,
 			apiKey: emailRenderingApiKey,
+			userAgent,
 			articleUrl: item.link,
 			...(blockId ? { blockId } : {}),
 			newsletterId: emailRenderingId,

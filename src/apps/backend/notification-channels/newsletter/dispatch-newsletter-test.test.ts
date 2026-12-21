@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { newsletterSegments, NotificationChannel } from 'config';
+import { newsletterSegments, NotificationChannel, userAgent } from 'config';
 import type { NotificationTestSendRequest } from '../../routers/notifications/schemas/notification-send-request';
 import { createDependencies, newsletterItem, testId } from '../test-support';
 import { dispatchNewsletterTest } from './dispatch-newsletter-test';
@@ -40,6 +40,7 @@ describe('dispatchNewsletterTest', () => {
 		expect(renderEmail).toHaveBeenNthCalledWith(1, {
 			endpoint: 'https://email-rendering.example.com',
 			apiKey: 'test-email-rendering-key',
+			userAgent,
 			articleUrl: newsletterItem.link,
 			newsletterId: newsletterSegments.UK.emailRenderingNewsletterId,
 			headlineOverride: newsletterItem.title,
@@ -50,6 +51,7 @@ describe('dispatchNewsletterTest', () => {
 		expect(renderEmail).toHaveBeenNthCalledWith(2, {
 			endpoint: 'https://email-rendering.example.com',
 			apiKey: 'test-email-rendering-key',
+			userAgent,
 			articleUrl: newsletterItem.link,
 			newsletterId: newsletterSegments.US.emailRenderingNewsletterId,
 			headlineOverride: newsletterItem.title,

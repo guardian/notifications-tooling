@@ -1,4 +1,4 @@
-import { newsletterSegments } from 'config';
+import { newsletterSegments, userAgent } from 'config';
 import { getSSMParameter } from 'config/ssm';
 import { type Request, type Response, Router } from 'express';
 import validate from 'express-zod-safe';
@@ -35,6 +35,7 @@ export const buildEmailPreviewRenderRequest = (
 	return {
 		endpoint: emailRenderingEndpoint,
 		apiKey: emailRenderingApiKey,
+		userAgent,
 		articleUrl,
 		...(blockId ? { blockId } : {}),
 		newsletterId: segment.emailRenderingNewsletterId,

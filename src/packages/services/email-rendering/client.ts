@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-const USER_AGENT = 'gu-dispatch';
-
 const renderedNotificationSchema = z.object({
 	body: z.string().min(1),
 });
@@ -9,6 +7,7 @@ const renderedNotificationSchema = z.object({
 type RenderEmailRequest = {
 	endpoint: string;
 	apiKey: string;
+	userAgent: string;
 	articleUrl: string;
 	blockId?: string;
 	newsletterId: string;
@@ -64,6 +63,7 @@ const articleIdFromUrl = (articleUrl: string): string => {
 export const renderEmail = async ({
 	endpoint,
 	apiKey,
+	userAgent,
 	articleUrl,
 	blockId,
 	newsletterId,
@@ -85,7 +85,7 @@ export const renderEmail = async ({
 			headers: {
 				'Content-Type': 'application/json',
 				'x-gu-api-key': apiKey,
-				'User-Agent': USER_AGENT,
+				'User-Agent': userAgent,
 			},
 			body: JSON.stringify({
 				blockId,

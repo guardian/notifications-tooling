@@ -19,6 +19,7 @@ describe('renderEmail', () => {
 			renderEmail({
 				endpoint: 'https://email-rendering.example.com',
 				apiKey: 'test-api-key',
+				userAgent: 'Gu-TEST-notifications-dispatch',
 				articleUrl:
 					'https://www.theguardian.com/world/2026/jul/22/example-story',
 				blockId: 'liveblog-block-id',
@@ -38,7 +39,7 @@ describe('renderEmail', () => {
 				headers: {
 					'Content-Type': 'application/json',
 					'x-gu-api-key': 'test-api-key',
-					'User-Agent': 'gu-dispatch',
+					'User-Agent': 'Gu-TEST-notifications-dispatch',
 				},
 				body: JSON.stringify({
 					blockId: 'liveblog-block-id',
@@ -61,6 +62,7 @@ describe('renderEmail', () => {
 		await renderEmail({
 			endpoint: 'https://email-rendering.example.com',
 			apiKey: 'test-api-key',
+			userAgent: 'Gu-TEST-notifications-dispatch',
 			articleUrl: 'https://www.theguardian.com/world/2026/jul/22/example-story',
 			newsletterId: 'breaking-news-uk',
 			headlineOverride: 'Breaking news headline',
@@ -78,7 +80,7 @@ describe('renderEmail', () => {
 				headers: {
 					'Content-Type': 'application/json',
 					'x-gu-api-key': 'test-api-key',
-					'User-Agent': 'gu-dispatch',
+					'User-Agent': 'Gu-TEST-notifications-dispatch',
 				},
 				body: JSON.stringify({
 					newsletterId: 'breaking-news-uk',
@@ -100,6 +102,7 @@ describe('renderEmail', () => {
 			renderEmail({
 				endpoint: 'https://email-rendering.example.com',
 				apiKey: 'test-api-key',
+				userAgent: 'Gu-TEST-notifications-dispatch',
 				articleUrl: 'https://www.theguardian.com/world/example-story',
 				newsletterId: 'breaking-news-uk',
 				headlineOverride: 'Breaking news headline',
@@ -118,6 +121,7 @@ describe('renderEmail', () => {
 			await renderEmail({
 				endpoint: 'https://email-rendering.example.com',
 				apiKey: 'test-api-key',
+				userAgent: 'Gu-TEST-notifications-dispatch',
 				articleUrl: 'https://www.theguardian.com/world/example-story',
 				newsletterId: 'breaking-news-uk',
 				headlineOverride: 'Breaking news headline',
@@ -144,6 +148,7 @@ describe('renderEmail', () => {
 			await renderEmail({
 				endpoint: 'https://email-rendering.example.com',
 				apiKey: 'test-api-key',
+				userAgent: 'Gu-TEST-notifications-dispatch',
 				articleUrl: 'https://www.theguardian.com/world/example-story',
 				newsletterId: 'breaking-news-uk',
 				headlineOverride: 'Breaking news headline',
@@ -166,6 +171,7 @@ describe('renderEmail', () => {
 			await renderEmail({
 				endpoint: 'https://email-rendering.example.com',
 				apiKey: 'test-api-key',
+				userAgent: 'Gu-TEST-notifications-dispatch',
 				articleUrl: 'https://www.theguardian.com/world/example-story',
 				newsletterId: 'breaking-news-uk',
 				headlineOverride: 'Breaking news headline',
