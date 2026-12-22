@@ -317,6 +317,19 @@ export class DispatchStack extends GuStack {
 		// The Lambda only reads the restricted app user's secret, never the admin `db` secret.
 		appDatabaseSecret.grantRead(guApiLambda);
 
+		const emailRenderingApiKeySecret = new Secret(
+			this,
+			'EmailRenderingApiKeySecret',
+			{
+				secretName: `/${stage}/${props.stack}/dispatch/email-rendering-api-key`,
+				description:
+					'API key sent in the x-gu-api-key header on requests to email-rendering.',
+				removalPolicy: RemovalPolicy.RETAIN,
+			},
+		);
+
+		emailRenderingApiKeySecret.grantRead(guApiLambda);
+
 		if (!isProd) {
 			new GuDeveloperPolicy(this, 'DispatchLocalPolicy', {
 				grantId: 'run-dispatch-locally',
@@ -360,6 +373,14 @@ const localDevAccessPolicyStatements = (stack: GuStack) => {
 			`arn:aws:ssm:${stack.region}:${stack.account}:parameter/CODE/notifications/dispatch/*`,
 		],
 	});
+	// Local dev reads the CODE email-rendering API key. The trailing wildcard covers the random suffix Secrets Manager adds to ARNs.
+	const secretsManagerPolicyStatement = new PolicyStatement({
+		effect: Effect.ALLOW,
+		actions: ['secretsmanager:GetSecretValue'],
+		resources: [
+			`arn:aws:secretsmanager:${stack.region}:${stack.account}:secret:/CODE/notifications/dispatch/email-rendering-api-key-*`,
+		],
+	});
 	const s3PolicyStatement = new PolicyStatement({
 		effect: Effect.ALLOW,
 		actions: ['s3:GetObject'],
@@ -374,6 +395,7 @@ const localDevAccessPolicyStatements = (stack: GuStack) => {
 		parameterKmsPolicyStatement,
 		parameterPolicyStatement,
 		dispatchParameterPolicyStatement,
+		secretsManagerPolicyStatement,
 		s3PolicyStatement,
 	];
 };
