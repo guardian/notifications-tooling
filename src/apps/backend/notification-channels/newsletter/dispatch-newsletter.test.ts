@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { newsletterSegments, NotificationChannel } from 'config';
+import { newsletterSegments, NotificationChannel, userAgent } from 'config';
 import { BrazeApiError } from 'services';
 import type { NotificationSendRequest } from '../../routers/notifications/schemas/notification-send-request';
 import { dispatchNotification } from '../dispatch-notification';
@@ -41,6 +41,8 @@ describe('dispatchNotification (newsletter channel)', () => {
 		);
 		expect(renderEmail).toHaveBeenNthCalledWith(1, {
 			endpoint: 'https://email-rendering.example.com',
+			apiKey: 'test-email-rendering-key',
+			userAgent,
 			articleUrl: newsletterItem.link,
 			newsletterId: newsletterSegments.UK.emailRenderingNewsletterId,
 			headlineOverride: newsletterItem.title,
@@ -50,6 +52,8 @@ describe('dispatchNotification (newsletter channel)', () => {
 		});
 		expect(renderEmail).toHaveBeenNthCalledWith(2, {
 			endpoint: 'https://email-rendering.example.com',
+			apiKey: 'test-email-rendering-key',
+			userAgent,
 			articleUrl: newsletterItem.link,
 			newsletterId: newsletterSegments.US.emailRenderingNewsletterId,
 			headlineOverride: newsletterItem.title,

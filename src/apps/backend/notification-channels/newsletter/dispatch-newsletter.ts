@@ -1,4 +1,4 @@
-import { newsletterSegments, NotificationChannel } from 'config';
+import { newsletterSegments, NotificationChannel, userAgent } from 'config';
 import {
 	BrazeApiError,
 	type BrazeFailureReason,
@@ -85,10 +85,12 @@ export const dispatchNewsletter = async (
 
 	const { item, plan, segments } = resolvedDispatch;
 
-	const [brazeClient, emailRenderingEndpoint] = await Promise.all([
-		dependencies.loadBrazeClient(),
-		dependencies.getSSMParameter('EMAIL_RENDERING_ENDPOINT'),
-	]);
+	const [brazeClient, emailRenderingEndpoint, emailRenderingApiKey] =
+		await Promise.all([
+			dependencies.loadBrazeClient(),
+			dependencies.getSSMParameter('EMAIL_RENDERING_ENDPOINT'),
+			dependencies.getEmailRenderingApiKey(),
+		]);
 
 	const environment = newsletterEnvironmentSchema.parse({
 		EMAIL_RENDERING_ENDPOINT: emailRenderingEndpoint,
@@ -100,6 +102,8 @@ export const dispatchNewsletter = async (
 		segments.map(async ({ emailRenderingNewsletterId, brazeCampaignId }) => {
 			const html = await dependencies.renderEmail({
 				endpoint: environment.EMAIL_RENDERING_ENDPOINT,
+				apiKey: emailRenderingApiKey,
+				userAgent,
 				articleUrl: item.link,
 				...(blockId ? { blockId } : {}),
 				newsletterId: emailRenderingNewsletterId,

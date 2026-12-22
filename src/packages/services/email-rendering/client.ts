@@ -6,6 +6,8 @@ const renderedNotificationSchema = z.object({
 
 type RenderEmailRequest = {
 	endpoint: string;
+	apiKey: string;
+	userAgent: string;
 	articleUrl: string;
 	blockId?: string;
 	newsletterId: string;
@@ -60,6 +62,8 @@ const articleIdFromUrl = (articleUrl: string): string => {
 
 export const renderEmail = async ({
 	endpoint,
+	apiKey,
+	userAgent,
 	articleUrl,
 	blockId,
 	newsletterId,
@@ -78,7 +82,11 @@ export const renderEmail = async ({
 	try {
 		response = await fetch(renderUrl, {
 			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
+			headers: {
+				'Content-Type': 'application/json',
+				'x-gu-api-key': apiKey,
+				'User-Agent': userAgent,
+			},
 			body: JSON.stringify({
 				blockId,
 				newsletterId,

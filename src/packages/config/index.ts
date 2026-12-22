@@ -37,3 +37,4 @@ export * from './env';
 export * from './audiences';
 export * from './channels';
 export * from './urls';
+export * from './user-agent';

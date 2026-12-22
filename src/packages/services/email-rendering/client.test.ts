@@ -18,6 +18,8 @@ describe('renderEmail', () => {
 		expect(
 			renderEmail({
 				endpoint: 'https://email-rendering.example.com',
+				apiKey: 'test-api-key',
+				userAgent: 'Gu-TEST-notifications::dispatch',
 				articleUrl:
 					'https://www.theguardian.com/world/2026/jul/22/example-story',
 				blockId: 'liveblog-block-id',
@@ -34,7 +36,11 @@ describe('renderEmail', () => {
 			),
 			{
 				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
+				headers: {
+					'Content-Type': 'application/json',
+					'x-gu-api-key': 'test-api-key',
+					'User-Agent': 'Gu-TEST-notifications::dispatch',
+				},
 				body: JSON.stringify({
 					blockId: 'liveblog-block-id',
 					newsletterId: 'breaking-news-uk',
@@ -55,6 +61,8 @@ describe('renderEmail', () => {
 
 		await renderEmail({
 			endpoint: 'https://email-rendering.example.com',
+			apiKey: 'test-api-key',
+			userAgent: 'Gu-TEST-notifications::dispatch',
 			articleUrl: 'https://www.theguardian.com/world/2026/jul/22/example-story',
 			newsletterId: 'breaking-news-uk',
 			headlineOverride: 'Breaking news headline',
@@ -69,7 +77,11 @@ describe('renderEmail', () => {
 			),
 			{
 				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
+				headers: {
+					'Content-Type': 'application/json',
+					'x-gu-api-key': 'test-api-key',
+					'User-Agent': 'Gu-TEST-notifications::dispatch',
+				},
 				body: JSON.stringify({
 					newsletterId: 'breaking-news-uk',
 					headlineOverride: 'Breaking news headline',
@@ -89,6 +101,8 @@ describe('renderEmail', () => {
 		expect(
 			renderEmail({
 				endpoint: 'https://email-rendering.example.com',
+				apiKey: 'test-api-key',
+				userAgent: 'Gu-TEST-notifications::dispatch',
 				articleUrl: 'https://www.theguardian.com/world/example-story',
 				newsletterId: 'breaking-news-uk',
 				headlineOverride: 'Breaking news headline',
@@ -96,6 +110,33 @@ describe('renderEmail', () => {
 				timeoutMs: 10_000,
 			}),
 		).rejects.toThrow('Email rendering failed with status 500.');
+	});
+
+	it('classifies an unauthorised response as an http error with its status', async () => {
+		spyOn(globalThis, 'fetch').mockResolvedValue(
+			new Response('invalid api key', { status: 403 }),
+		);
+
+		try {
+			await renderEmail({
+				endpoint: 'https://email-rendering.example.com',
+				apiKey: 'test-api-key',
+				userAgent: 'Gu-TEST-notifications::dispatch',
+				articleUrl: 'https://www.theguardian.com/world/example-story',
+				newsletterId: 'breaking-news-uk',
+				headlineOverride: 'Breaking news headline',
+				previewText: 'A summary of the breaking news.',
+				timeoutMs: 10_000,
+			});
+			expect.unreachable();
+		} catch (error) {
+			expect(error).toMatchObject({
+				name: 'EmailRenderingError',
+				reason: 'http_error',
+				status: 403,
+				message: 'Email rendering failed with status 403.',
+			});
+		}
 	});
 
 	it('classifies rendering timeouts', async () => {
@@ -106,6 +147,8 @@ describe('renderEmail', () => {
 		try {
 			await renderEmail({
 				endpoint: 'https://email-rendering.example.com',
+				apiKey: 'test-api-key',
+				userAgent: 'Gu-TEST-notifications::dispatch',
 				articleUrl: 'https://www.theguardian.com/world/example-story',
 				newsletterId: 'breaking-news-uk',
 				headlineOverride: 'Breaking news headline',
@@ -127,6 +170,8 @@ describe('renderEmail', () => {
 		try {
 			await renderEmail({
 				endpoint: 'https://email-rendering.example.com',
+				apiKey: 'test-api-key',
+				userAgent: 'Gu-TEST-notifications::dispatch',
 				articleUrl: 'https://www.theguardian.com/world/example-story',
 				newsletterId: 'breaking-news-uk',
 				headlineOverride: 'Breaking news headline',

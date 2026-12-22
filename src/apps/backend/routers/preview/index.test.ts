@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it, mock } from 'bun:test';
-import { newsletterSegments } from 'config';
+import { newsletterSegments, userAgent } from 'config';
 import express from 'express';
 import { UserPermissions } from 'models';
 import {
@@ -47,9 +47,12 @@ describe('POST /v1/preview/email', () => {
 				article,
 				newsletterSegments.UK,
 				'https://email-rendering.example.com',
+				'preview-api-key',
 			),
 		).toEqual({
 			endpoint: 'https://email-rendering.example.com',
+			apiKey: 'preview-api-key',
+			userAgent,
 			articleUrl: article,
 			blockId,
 			newsletterId: newsletterSegments.UK.emailRenderingNewsletterId,

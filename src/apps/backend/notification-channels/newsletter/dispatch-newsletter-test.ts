@@ -1,4 +1,4 @@
-import { newsletterSegments, NotificationChannel } from 'config';
+import { newsletterSegments, NotificationChannel, userAgent } from 'config';
 import { determineBlockId } from 'utils';
 import { z } from 'zod';
 import type { NotificationTestSendRequest } from '../../routers/notifications/schemas/notification-send-request';
@@ -67,12 +67,14 @@ export const dispatchNewsletterTest = async (
 	const [
 		brazeClient,
 		emailRenderingEndpoint,
+		emailRenderingApiKey,
 		brazeAppId,
 		brazeTestEmailFrom,
 		brazeTestEmailReplyTo,
 	] = await Promise.all([
 		dependencies.loadBrazeClient(),
 		dependencies.getSSMParameter('EMAIL_RENDERING_ENDPOINT'),
+		dependencies.getEmailRenderingApiKey(),
 		dependencies.getSSMParameter('BRAZE_APP_ID'),
 		dependencies.getSSMParameter('BRAZE_TEST_EMAIL_FROM'),
 		dependencies.getSSMParameter('BRAZE_TEST_EMAIL_REPLY_TO'),
@@ -102,6 +104,8 @@ export const dispatchNewsletterTest = async (
 			newsletterSegments[segmentId].emailRenderingNewsletterId;
 		const html = await dependencies.renderEmail({
 			endpoint: environment.EMAIL_RENDERING_ENDPOINT,
+			apiKey: emailRenderingApiKey,
+			userAgent,
 			articleUrl: item.link,
 			...(blockId ? { blockId } : {}),
 			newsletterId: emailRenderingId,
