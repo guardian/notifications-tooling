@@ -33,6 +33,7 @@ overridden with the `DISPATCH_USER_GUIDE_URL` and
 - `BRAZE_TEST_EMAIL_REPLY_TO` is an email address or Braze's `NO_REPLY_TO`
   sentinel. It defaults to `NO_REPLY_TO`, which omits the Reply-To header.
 - `EMAIL_RENDERING_ENDPOINT` is the base URL of the email-rendering service.
+- `EMAIL_RENDERING_API_KEY` is the API key for requests to the email-rendering service.
 
 UK, US, and AU newsletter labels, email-rendering newsletter IDs, and Braze
 campaign IDs are configured in `src/packages/config/audiences.ts`. The public
@@ -52,6 +53,21 @@ for the stages.
 In effect, it should not be possible to send out messages to a
 campaign in workspace the Stage is not intended for, just by referencing the
 campaign id.
+
+#### Email-rendering service
+
+The [email-rendering api](https://github.com/guardian/email-rendering) is used to the content of email alerts.
+
+Requests to this api require an API key stored in secrets manager:
+
+| Stage | Secret                                                 |
+| ----- | ------------------------------------------------------ |
+| CODE  | `/CODE/notifications/dispatch/email-rendering-api-key` |
+| PROD  | `/PROD/notifications/dispatch/email-rendering-api-key` |
+
+The deployed Lambda can read its own stage's secret. For local development the
+key is read from the CODE secret or can be overridden with the
+`EMAIL_RENDERING_API_KEY` environment variable.
 
 ### App alert channel configuration
 
